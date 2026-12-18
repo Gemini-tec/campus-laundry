@@ -18,7 +18,11 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() == "true"
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+    "previous-carried-munchkin.ngrok-free.dev",
+]
 
 
 # Application definition
@@ -130,6 +134,32 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+# M-Pesa
+MPESA_ENVIRONMENT = os.getenv("MPESA_ENVIRONMENT", "production")
+
+MPESA_CONSUMER_KEY = os.getenv("MPESA_CONSUMER_KEY", "")
+MPESA_CONSUMER_SECRET = os.getenv("MPESA_CONSUMER_SECRET", "")
+
+MPESA_SHORTCODE = os.getenv("MPESA_SHORTCODE", "")
+MPESA_PASSKEY = os.getenv("MPESA_PASSKEY", "")
+
+MPESA_TRANSACTION_TYPE = os.getenv(
+    "MPESA_TRANSACTION_TYPE",
+    "CustomerBuyGoodsOnline",
+)
+
+MPESA_CALLBACK_URL = os.getenv("MPESA_CALLBACK_URL", "")
+
+MPESA_ACCOUNT_REFERENCE = os.getenv(
+    "MPESA_ACCOUNT_REFERENCE",
+    "CampusLaundry",
+)
+
+MPESA_TRANSACTION_DESC = os.getenv(
+    "MPESA_TRANSACTION_DESC",
+    "Campus Laundry Payment",
+)
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",

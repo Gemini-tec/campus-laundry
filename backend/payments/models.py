@@ -35,6 +35,16 @@ class Payment(models.Model):
         default=Status.PENDING,
     )
 
+    merchant_request_id = models.CharField(
+        max_length=100,
+        blank=True,
+    )
+
+    checkout_request_id = models.CharField(
+        max_length=100,
+        blank=True,
+    )
+
     mpesa_reference = models.CharField(
         max_length=100,
         blank=True,
@@ -54,4 +64,8 @@ class Payment(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self):
-        return f"Payment #{self.id} - Order #{self.order_id} - KSh {self.amount}"
+        return (
+            f"Payment #{self.id} - "
+            f"Order #{self.order_id} - "
+            f"KSh {self.amount}"
+        )
