@@ -15,6 +15,15 @@ import Payments from "../pages/customer/Payments";
 import Notifications from "../pages/customer/Notifications";
 import Feedback from "../pages/customer/Feedback";
 import Profile from "../pages/customer/Profile";
+import AdminDashboard from "../pages/admin/Dashboard";
+import AdminOrders from "../pages/admin/Orders";
+import AdminCustomers from "../pages/admin/Customers";
+import AdminPickupMap from "../pages/admin/PickupMap";
+import AdminPayments from "../pages/admin/Payments";
+import AdminPackages from "../pages/admin/Packages";
+import AdminReports from "../pages/admin/Reports";
+import AdminFeedback from "../pages/admin/Feedback";
+import AdminSettings from "../pages/admin/Settings";
 
 function AppRoutes() {
   return (
@@ -30,6 +39,9 @@ function AppRoutes() {
       <Route path="/customer/dashboard" element={<Dashboard />} />
       <Route path="/customer/new-order" element={<NewOrder />} />
       <Route path="/customer/orders" element={<MyOrders />} />
+      <Route path="/admin/customers" element={<AdminCustomers />} />
+      <Route path="/admin/pickup-map" element={<AdminPickupMap />} />
+      <Route path="/admin/payments" element={<AdminPayments />} />
       <Route
         path="/customer/track-order"
         element={<CustomerTrackOrder />}
@@ -47,6 +59,13 @@ function AppRoutes() {
         path="/customer/profile"
         element={<Profile />}
       />
+      <Route path="/admin/dashboard" element={<AdminDashboard />} />
+      <Route path="/admin/orders" element={<AdminOrders />} />
+      <Route path="/admin/packages" element={<AdminPackages />} />
+      <Route path="/admin/reports" element={<AdminReports />} />
+      <Route path="/admin/feedback" element={<AdminFeedback />} />
+      <Route path="/admin/settings" element={<AdminSettings />} />
+
 
     </Routes>
   );
